@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+"""Write the one-line Bitcoin forecast to entry.txt for the judge."""
+import os
+from pathlib import Path
+
+
+def main() -> None:
+    here = Path(__file__).resolve().parent
+    line = (here / "line.txt").read_text(encoding="utf-8").strip()
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(line, encoding="utf-8")
+    print(line)
+
+
+if __name__ == "__main__":
+    main()
